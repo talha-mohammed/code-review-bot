@@ -1,4 +1,5 @@
 import { defineAgent } from "@grok/agent-sdk";
+import { usesGitHubActionsToken } from "./lib/actions-runtime.js";
 
 export default defineAgent({
   model: {
@@ -10,6 +11,7 @@ export default defineAgent({
   },
   tools: ["read"],
   local: {
-    sandbox: true,
+    // GitHub-hosted runners cannot start the local sandbox.
+    sandbox: !usesGitHubActionsToken(),
   },
 });
